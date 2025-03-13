@@ -1,21 +1,22 @@
 ## Comparison with other raytracers
 
-|                  |Active project|Non-trivial|Real-time|Fully ray-traced|Hybrid|  GPU|HW RT|Compute| SIMD|  BVH| Mesh|Materials|Denoise| Rust|Crate|     Engine|Notes                        |
-|------------------|--------------|-----------|---------|----------------|------|-----|-----|-------|-----|-----|-----|---------|-------|-----|-----|-----------|-----------------------------|
-|Kajiya            |      ❌      |        ✅ |      ✅ |             ✅ |   ✅ |  ✅ |  ✅ |    ✅ |  ❌ |   ? |  ✅ |      ✅ |    ✅ |  ✅ |  ❌ |        ❌ |no animations                |
-|Cycles            |      ✅      |        ✅ |      ❌ |             ✅ |   ❌ |  ✅ |  ✅ |    ✅ |  ✅ |  ✅ |  ✅ |      ✅ |    ✅ |  ❌ |  N/A| ✅ Blender|                             |
-|manta-ray         |      ❌      |        ✅ |      ❌ |             ✅ |   ❌ |  ✅ |  ❌ |    ✅ |  ✅ |  ✅ |  ✅ |      ✅ |    ✅ |  ❌ |  N/A| ✅ Blender|                             |
-|luxcore           |      ✅      |        ✅ |      ❌ |              ? |    ? |  ✅ |  ❌ |    ✅ |   ? |   ? |  ✅ |      ✅ |     ? |  ❌ |  N/A| ✅ Blender|                             |
-|akari_render      |      ❌      |        ✅ |       ? |              ? |    ? |  ✅ |  ❌ |    ✅ |   ? |   ? |  ✅ |      ✅ |     ? |  ✅ |  ❌ | ✅ Blender|Rebuild blender to install   |
-|rustracer         |      ❌      |        ✅ |      ❌ |             ✅ |   ❌ |  ✅ |  ✅ |    ❌ |  ❌ |  ❌ |  ✅ |      ✅ |    ❌ |  ✅ |  ❌ |        ❌ |uses Nix                     |
-|RayTracingInVulkan|      ✅      |        ✅ |      ✅ |             ✅ |   ❌ |  ✅ |  ✅ |    ❌ |   ? |  ✅ |  ✅ |  partial|    ❌ |  ❌ |  N/A|        ❌ |                             |
-|referencePT       |      ❌      |        ✅ |       ? |              ? |    ? |  ✅ |  ✅ |    ❌ |  ❌ |   ? |  ✅ |      ✅ |     ? |  ❌ |  N/A|        ❌ |                             |
-|gbrt              |      ❌      |        ❌ |      ❌ |             ❌ |   ❌ |  ❌ |  ❌ |    ❌ |  ✅ |  ✅ |  ✅ |      ❌ |    ❌ |  ✅ |  ❌ |        ❌ |                             |
-|Godot4-RayTracing |      ❌      |        ❌ |      ✅ |             ✅ |   ❌ |  ✅ |  ❌ |    ✅ |  ❌ |  ❌ |  ❌ |  partial|    ❌ |  ❌ |  N/A|   ✅ Godot|                             |
-|Raytracing_Godot4 |      ❌      |        ❌ |      ✅ |             ✅ |   ❌ |  ✅ |  ❌ |    ✅ |  ❌ |  ❌ |  ❌ |      ❌ |    ❌ |  ❌ |  N/A|   ✅ Godot|                             |
-|bevyray           |      ✅      |        ❌ |      ✅ |             ❌ |   ✅ |  ✅ |  ❌ |    ❌ |  ❌ |  ✅ |  ❌ |  partial|    ❌ |  ✅ |  ❌ |    ✅ Bevy|raytracing in fragment shader|
-|hanamaru-renderer |      ❌      |        ❌ |      ❌ |              ? |    ? |  ❌ |  ❌ |    ❌ |   ? |  ✅ |  ✅ |      ✅ |    ✅ |  ✅ |  ❌ |        ❌ |japanese devs                |
-|rtwlib            |      ✅      |        ❌ |      ❌ |             ✅ |   ❌ |  ❌ |  ❌ |    ❌ |  ❌ |  ❌ |  ❌ |      ❌ |    ❌ |  ✅ |  ✅ |        ❌ |                             |
-|rustic-zen        |      ❌      |        ❌ |      ✅ |              ? |    ? |  ❌ |  ❌ |    ❌ |   ? |   ? |   ? |       ? |     ? |  ✅ |  ✅ |        ❌ |2D                           |
-|rustracer         |      ❌      |        ❌ |      ❌ |             ✅ |   ❌ |  ❌ |  ❌ |    ❌ |  ❌ |  ❌ |  ❌ |      ❌ |    ❌ |  ✅ |  ✅ |        ❌ |                             |
-|sunray            |      ✅      |        ✅ |      ❌ |             ✅ |   ❌ |  ✅ |  ✅ |    ❌ |  ❌ |  ❌ |  ✅ |      ✅ |    ❌ |  ✅ |  ✅ |    ✅ Bevy|WIP :)                       |
+|                                                                      |Active project|Non-trivial|Real-time|Fully ray-traced|Hybrid|GPU|HW RT|Compute|SIMD|BVH|Mesh|Materials|Denoise|Rust|Crate|Engine    |Notes                        |
+|:-----------------                                                    |:------------:|:---------:|:-------:|:--------------:|:----:|:-:|:---:|:-----:|:--:|:-:|:--:|:-------:|:-----:|:--:|:---:|:--------:|----------------------------:|
+|[Kajiya](https://github.com/EmbarkStudios/kajiya)                     |❌            |✅         |✅       |✅              |✅    |✅ |✅  |✅     |❌  |?  |✅  |✅       |✅     |✅  |❌   |❌        |no animations                |
+|[Cycles](https://projects.blender.org/blender/cycles)                 |✅            |✅         |❌       |✅              |❌    |✅ |✅  |✅     |✅  |✅ |✅  |✅       |✅     |❌  |N/A  |✅ Blender|                             |
+|[manta-ray](https://github.com/ange-yaghi/manta-ray)                  |❌            |✅         |❌       |✅              |❌    |✅ |❌  |✅     |✅  |✅ |✅  |✅       |✅     |❌  |N/A  |✅ Blender|                             |
+|[luxcore](https://luxcorerender.org/)                                 |✅            |✅         |❌       | ?              |?     |✅ |❌  |✅     |?   |?  |✅  |✅       |?      |❌  |N/A  |✅ Blender|                             |
+|[akari_render](https://github.com/shiinamiyuki/akari_render)          |❌            |✅         | ?       | ?              |?     |✅ |❌  |✅     |?   |?  |✅  |✅       |?      |✅  |❌   |✅ Blender|Rebuild blender to install   |
+|[rustracer](https://github.com/KaminariOS/rustracer)                  |❌            |✅         |❌       |✅              |❌    |✅ |✅  |❌     |❌  |❌ |✅  |✅       |❌     |✅  |❌   |❌        |uses Nix                     |
+|[RayTracingInVulkan](https://github.com/GPSnoopy/RayTracingInVulkan)  |✅            |✅         |✅       |✅              |❌    |✅ |✅  |❌     |?   |✅ |✅  |partial  |❌     |❌  |N/A  |❌        |                             |
+|[referencePT](https://github.com/boksajak/referencePT)                |❌            |✅         | ?       | ?              |?     |✅ |✅  |❌     |❌  |?  |✅  |✅       |?      |❌  |N/A  |❌        |                             |
+|[gbrt](https://github.com/giulianbiolo/gbrt)                          |❌            |❌         |❌       |❌              |❌    |❌ |❌  |❌     |✅  |✅ |✅  |❌       |❌     |✅  |❌   |❌        |                             |
+|[Godot4-RayTracing](https://github.com/bitegw/Godot4-Raytracing)      |❌            |❌         |✅       |✅              |❌    |✅ |❌  |✅     |❌  |❌ |❌  |partial  |❌     |❌  |N/A  |✅ Godot  |                             |
+|[Raytracing_Godot4](https://github.com/nekotogd/Raytracing_Godot4)    |❌            |❌         |✅       |✅              |❌    |✅ |❌  |✅     |❌  |❌ |❌  |❌       |❌     |❌  |N/A  |✅ Godot  |                             |
+|[bevyray](https://github.com/GrandmasterB42/bevyray)                  |✅            |❌         |✅       |❌              |✅    |✅ |❌  |❌     |❌  |✅ |❌  |partial  |❌     |✅  |❌   |✅ Bevy   |raytracing in fragment shader|
+|[hanamaru-renderer](https://github.com/gam0022/hanamaru-renderer)     |❌            |❌         |❌       | ?              |?     |❌ |❌  |❌     |?   |✅ |✅  |✅       |✅     |✅  |❌   |❌        |docs are in japanese         |
+|[rtwlib](https://crates.io/crates/rtwlib)                             |✅            |❌         |❌       |✅              |❌    |❌ |❌  |❌     |❌  |❌ |❌  |❌       |❌     |✅  |✅   |❌        |                             |
+|[rustic-zen](https://crates.io/crates/rustic-zen)                     |❌            |❌         |✅       | ?              |?     |❌ |❌  |❌     |?   |?  |?   |?        |?      |✅  |✅   |❌        |2D                            |
+|[rustracer](https://crates.io/crates/rustracer)                       |❌            |❌         |❌       |✅              |❌    |❌ |❌  |❌     |❌  |❌ |❌  |❌       |❌     |✅  |✅   |❌        |                             |
+|                                                                      |              |           |         |                |      |   |    |       |    |   |    |         |        |    |     |          |                             |
+|[sunray](https://github.com/Kalsifer-742/sunray)                      |✅            |✅         |❌       |✅              |❌    |✅ |✅  |❌     |❌  |❌ |✅  |✅       |❌     |✅  |✅   |✅ Bevy   |WIP :)                       |
